@@ -1,0 +1,41 @@
+#honors .honor-group {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.78fr) minmax(0, 2fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(22px, 3vw, 36px) 0;
+  border-top: 1px solid #c6b99f;
+}
+
+#honors .honor-group:last-child { padding-bottom: 0; }
+#honors .honor-group h3 {
+  margin: 0;
+  font: 600 clamp(20px, 2vw, 25px)/1.4 var(--editorial);
+}
+#honors .honor-group header p {
+  margin: 7px 0 0;
+  color: #61574d;
+  font: 400 14px/1.7 var(--body);
+}
+.honor-group .record-link { display: inline-block; margin-top: 10px; }
+.honor-rows { list-style: none; margin: 0; padding: 0; }
+.honor-rows li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(12px, 2vw, 28px);
+  padding: 13px 0;
+  line-height: 1.6;
+}
+.honor-rows li:first-child { padding-top: 0; }
+.honor-rows li:last-child { padding-bottom: 0; }
+.honor-rows li + li { border-top: 1px solid var(--line); }
+.honor-event { font-size: 16px; }
+.honor-result {
+  color: #912638;
+  font: 600 clamp(17px, 1.5vw, 21px)/1.45 var(--editorial);
+  text-align: end;
+}
+@media (max-width: 720px) {
+  #honors .honor-group { grid-template-columns: 1fr; gap: 18px; }
+  .honor-rows li { padding: 12px 0; }
+}
