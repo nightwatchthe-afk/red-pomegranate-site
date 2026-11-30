@@ -49,7 +49,7 @@
     }
     const body = node("div", "push-body");
     body.append(node("h4", "push-title", record.title));
-    if (record.reportTopic && !original) body.append(node("small", "push-note", "报告所列主题"));
+    if (record.reportTopic && !original) body.append(node("small", "push-note", "实践主题"));
     if (link) {
       const reveal = node("div", "push-reveal");
       const clip = node("div", "push-clip");
@@ -95,7 +95,7 @@
     const body = node("div", "entry-body");
     body.append(articleMeta(record));
     body.append(node("span", "entry-title", record.title));
-    if (record.reportTopic && !link) body.append(node("small", "entry-note", "报告所列主题"));
+    if (record.reportTopic && !link) body.append(node("small", "entry-note", "实践主题"));
     main.append(body);
     if (link) {
       const arrow = node("span", "entry-arrow", "↗");

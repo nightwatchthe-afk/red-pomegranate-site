@@ -1,6 +1,6 @@
 (() => {
   const journal = document.querySelector(".field-journal");
-  const segments = [...journal.querySelectorAll(".trail-step, .trail-season:not(:last-child) .trail-source")];
+  const segments = [...journal.querySelectorAll(".trail-step")];
   const seasons = document.querySelectorAll(".field-journal .contents a");
   let current;
   let scheduled = false;

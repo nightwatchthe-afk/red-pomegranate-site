@@ -11,7 +11,6 @@
 .archive figure {margin:8px 0 16px}
 .archive figure img {display:block;width:100%;max-height:350px;object-fit:contain;background:#f3eee5}
 .archive figcaption {display:block;font-size:13px;color:var(--muted);margin-top:5px}
-.archive .source-note {clear:both;margin-top:18px;font-size:12px;color:#71635c}
 .work-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .work-gallery img {height:170px}
 @media(min-width:720px){.archive section>figure {float:right;width:37%;margin:0 0 16px 24px}}
