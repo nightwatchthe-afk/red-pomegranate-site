@@ -85,25 +85,18 @@
     const row = node("li", "news-entry");
     const main = link || node("div");
     main.className = "entry-main";
+    main.append(articleMeta(record));
+    const body = node("div", "entry-body");
+    body.append(node("span", "entry-title", record.title));
     if (record.image) {
       const photo = node("img", "entry-photo");
       photo.src = record.image;
       photo.alt = "";
       photo.loading = "lazy";
-      main.append(photo);
+      body.append(photo);
     }
-    const body = node("div", "entry-body");
-    body.append(articleMeta(record));
-    body.append(node("span", "entry-title", record.title));
-    if (record.reportTopic && !link) body.append(node("small", "entry-note", "实践主题"));
     main.append(body);
-    if (link) {
-      const arrow = node("span", "entry-arrow", "↗");
-      arrow.setAttribute("aria-hidden", "true");
-      main.append(arrow);
-    } else {
-      main.append(node("span", "entry-note", record.unavailableNote || "原文待补"));
-    }
+    if (!link) main.append(node("span", "entry-note", record.unavailableNote || "原文待补"));
     row.append(main);
     return row;
   }
@@ -118,57 +111,127 @@
       const link = readingLink(record.originalUrl);
       if (link) slots.set(rank, {record, link});
     }
+    const lead = section.querySelector(".press-lead");
     const view = document.createDocumentFragment();
+    let activeLink;
+
+    function preview(record, link) {
+      if (activeLink === link) return;
+      activeLink?.classList.remove("is-previewed");
+      link.classList.add("is-previewed");
+      activeLink = link;
+
+      const story = node("a", "lead-story");
+      story.href = link.href;
+      if (record.image) {
+        const frame = node("div", "lead-frame");
+        const photo = node("img", "lead-image");
+        photo.alt = "";
+        photo.src = record.image;
+        frame.append(photo);
+        if (record.publishedAt) {
+          const date = node("time", "lead-date", record.publishedAt.replaceAll("-", "."));
+          date.dateTime = record.publishedAt;
+          frame.append(date);
+        }
+        story.append(frame);
+      }
+      const caption = node("div", "lead-caption");
+      const credit = record.publishedBy ? record.publishedBy + " · 转载自" + record.source : record.source;
+      caption.append(node("span", "lead-credit", credit), node("h2", "lead-title", record.title));
+      const action = node("span", "lead-action", "阅读原文 ↗");
+      caption.append(action);
+      story.append(caption);
+      lead.replaceChildren(story);
+    }
+
     for (const rank of [...slots.keys()].sort((a,b) => a-b)) {
       const {record, link} = slots.get(rank);
       link.className = "feature-link";
-      if (record.image) {
-        const photo = node("img", "feature-photo");
-        photo.src = record.image;
-        photo.alt = "";
-        link.append(photo);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(record.publishedAt || "")) {
+        const [year, month, day] = record.publishedAt.split("-");
+        const date = node("time", "index-date");
+        date.dateTime = record.publishedAt;
+        date.setAttribute("aria-label", year + "年" + month + "月" + day + "日");
+        date.append(node("span", "index-day", day), node("span", "index-month", year + "." + month));
+        link.append(date);
       }
-      const body = node("div", "feature-copy");
-      body.append(articleMeta(record), node("h2", "feature-title", record.title));
-      link.append(body);
+      const copy = node("div", "index-copy");
+      copy.append(node("span", "index-source", record.publishedBy || record.source), node("span", "index-title", record.title));
+      link.append(copy);
       const item = node("li");
       item.append(link);
       view.append(item);
+      link.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") preview(record, link);
+      });
+      link.addEventListener("focus", () => preview(record, link));
+      if (!activeLink) preview(record, link);
     }
     list.replaceChildren(view);
+    if (!activeLink) lead.replaceChildren();
     section.hidden = slots.size === 0;
   }
 
+  function renderPressArchive(records) {
+    const filters = document.getElementById("press-filters");
+    const ordered = [...records].sort((a,b) => (b.publishedAt || "").localeCompare(a.publishedAt || ""));
+    const groupOf = record => record.season || "其他团队报道";
+    const labels = [...new Set(records.map(groupOf))];
+    const buttons = [];
+    function selectGroup(label) {
+      const selected = label ? ordered.filter(record => groupOf(record) === label) : ordered;
+      const list = node("ul", "entry-list");
+      for (const record of selected) list.append(articleRow(record, readingLink(record.originalUrl, "press")));
+      content.className = "press-list";
+      content.replaceChildren(selected.length ? list : node("p", "news-empty", "本栏暂无文章。"));
+      for (const [button, value] of buttons) button.setAttribute("aria-pressed", String(value === label));
+      status.textContent = (label || "全部报道") + "，共 " + selected.length + " 条";
+    }
+    for (const label of ["", ...labels]) {
+      const button = node("button", "press-filter", label || "全部");
+      button.type = "button";
+      button.addEventListener("click", () => selectGroup(label));
+      buttons.push([button, label]);
+    }
+    filters.replaceChildren(...buttons.map(([button]) => button));
+    filters.hidden = records.length === 0;
+    selectGroup("");
+  }
+
   function renderChannel(catalog) {
-    const category = isPress ? "press" : "wechat";
-    const records = catalog.filter(record => record.category === category);
-    if (isPress) renderPinned(records);
+    const records = catalog.filter(record => record.category === (isPress ? "press" : "wechat"));
+    if (isPress) {
+      renderPinned(records);
+      renderPressArchive(records);
+      return;
+    }
     const view = document.createDocumentFragment();
     const groups = new Map();
     for (const record of records) {
-      const label = record.season || (isPress ? "其他团队报道" : "其他推送");
+      const label = record.season || "其他推送";
       if (!groups.has(label)) groups.set(label, []);
-      groups.get(label).push({record, link: readingLink(record.originalUrl, category)});
+      groups.get(label).push({record, link: readingLink(record.originalUrl, "wechat")});
     }
     for (const [label, entries] of groups) {
       const group = node(label ? "section" : "div", "news-group");
       if (label) {
         const heading = node("div", "season-caption");
         heading.append(node("h3", "season-heading", label));
-        if (!isPress && wechatPreviewUrl && entries.some(entry => !entry.link)) {
+        if (wechatPreviewUrl && entries.some(entry => !entry.link)) {
           heading.append(node("small", "push-season-note", "原文待补的卡片暂链至北航新闻网"));
         }
         group.append(heading);
       }
-      const list = node("ul", isPress ? "entry-list" : "push-grid");
-      for (const {record, link} of entries) list.append(isPress ? articleRow(record, link) : wechatCard(record, link));
+      const list = node("ul", "push-grid");
+      for (const {record, link} of entries) list.append(wechatCard(record, link));
       group.append(list);
       view.append(group);
     }
     if (!records.length) view.append(node("p", "news-empty", "本栏暂无文章。"));
-    content.className = isPress ? "press-list" : "season-list";
+    content.className = "season-list";
     content.replaceChildren(view);
-    status.textContent = (isPress ? "新闻报道" : "公众号推送") + "，共 " + records.length + " 条";
+    status.textContent = "公众号推送，共 " + records.length + " 条";
   }
 
   content.addEventListener("pointermove", event => {
