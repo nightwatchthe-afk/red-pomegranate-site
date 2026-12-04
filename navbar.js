@@ -96,7 +96,6 @@
   const aboutSummary = nav.querySelector("#org-menu").parentElement.querySelector("summary");
   const wechatLink = links.find(link => link.hash === "#wechat-posts");
   function syncHeader() {
-    header.classList.toggle("is-scrolled", window.scrollY > 64);
     let current = pageLink;
     if (home) {
       const line = header.offsetHeight + innerHeight * .25;
@@ -133,7 +132,7 @@
     scheduled = true;
     requestAnimationFrame(() => { scheduled = false; syncHeader(); });
   }
-  window.addEventListener("scroll", scheduleSync, {passive:true});
+  if (home) window.addEventListener("scroll", scheduleSync, {passive:true});
   window.addEventListener("resize", scheduleSync);
   window.addEventListener("hashchange", scheduleSync);
   window.addEventListener("pageshow", scheduleSync);

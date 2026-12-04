@@ -13,26 +13,6 @@
 .masthead-emblem {width:1.68em;height:1.68em;clip-path:circle(43.3%);object-fit:cover}
 .masthead-subject {display:block;font-size:clamp(42px,4.4vw,82px);letter-spacing:.046em;text-shadow:0 2px 6px #76151d66}
 .masthead-subject span {display:inline-block}
-.portal .site-header {
-  position:sticky;inset:0 0 auto;width:100%;background:#971e2a;color:#fff3db;
-  border-block:1px solid #b84c47;box-shadow:0 2px 8px #63231618;
-}
-.portal .nav-inner {
-  margin:auto;width:min(1140px,94%);height:58px;gap:0;padding:0;
-  background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
-}
-.portal .site-header .nav-inner {background:transparent}
-.portal .nav-inner>.nav-brand {display:none}
-.portal #site-nav {flex:1;justify-content:space-around;gap:12px}
-.portal .nav-inner .nav-item,.portal .nav-inner>.nav-contact {
-  color:#fff3db;font:500 clamp(15px,1.15vw,18px)/1.5 var(--body);letter-spacing:.035em;
-}
-.portal .nav-inner .nav-item::before {background:#ffdb91;bottom:2px}
-.portal .nav-inner .nav-item:hover,.portal .nav-inner .nav-item.current,
-.portal .nav-inner details[open]>summary {color:#ffe4ae}
-.portal .nav-inner>.nav-contact {min-height:0;padding:5px clamp(16px,3.4vw,48px);border-left:1px solid #eedbb24d;border-radius:0;background:none}
-.portal .nav-inner .nav-sub {color:#5b2d30}
-.portal .nav-inner .nav-sub a:hover {color:#8f2330}
 .portal-news {padding:clamp(30px,4vw,62px) 0 clamp(38px,5vw,80px);max-width:1152px}
 .portal-section-head {
   display:flex;align-items:baseline;justify-content:space-between;gap:20px;
@@ -54,10 +34,6 @@
 .portal .about {border-top:1px solid #ecdecb}
 .portal .about .kicker {color:#75483c}
 @media(max-width:899px) {
-  .portal .nav-inner {height:50px;justify-content:space-between;width:92%}
-  .portal .nav-inner>.nav-brand {display:block;color:#fff3db;font:600 17px/1.5 var(--editorial);letter-spacing:.08em}
-  .portal .nav-toggle {color:#fff3db}
-  .portal .nav-toggle span {width:24px}
   .masthead-subject {font-size:clamp(31px,4.6vw,44px)}
 }
 @media(max-width:650px) {
