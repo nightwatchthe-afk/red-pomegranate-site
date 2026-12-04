@@ -90,36 +90,15 @@ atlas.addEventListener("pointermove", event => {
 }, {passive:true});
 reducedMotion.addEventListener("change", () => waveLayer.replaceChildren());
 
-// Follow native scroll in both directions, including jumps from the navigation.
-const about = document.getElementById("about");
-const introStages = [...about.querySelectorAll(".about-heading, .about-motto, .about-copy, .about-photo")];
-about.classList.add("about-staged");
+// Fade the map into the journal as it leaves the viewport.
 let fadeFrame = 0;
-let lastIntroStart = -Infinity;
 function updateAtlasFade() {
   fadeFrame = 0;
-  const progress = Math.min(1, Math.pow(Math.max(0, window.scrollY / (atlas.offsetHeight * 1.1)), 1.3));
-  const revealLine = window.innerHeight - Math.min(48, window.innerHeight * .05);
-  const stageTops = introStages.map(stage => stage.getBoundingClientRect().top);
-  const beforeIntro = about.getBoundingClientRect().top >= window.innerHeight;
+  const bounds = atlas.getBoundingClientRect();
+  const progress = Math.min(1, Math.max(0, -bounds.top / bounds.height));
   const fade = progress * progress * (3 - 2 * progress);
-  atlas.parentElement.style.setProperty("--exit-fade", fade.toFixed(3));
-  atlas.style.setProperty("--map-drift", (-32 * fade).toFixed(2) + "px");
-  // A tall desktop photo can enter the viewport before the heading beside it.
-  // Keep the reading order, but let a below-fold mobile photo wait for its turn.
-  const now = performance.now();
-  if (beforeIntro) lastIntroStart = -Infinity;
-  for (const [i, stage] of introStages.entries()) {
-    if (beforeIntro) {
-      stage.classList.remove("in-view");
-    } else if (!stage.classList.contains("in-view")) {
-      if (stageTops[i] > revealLine) break;
-      const gap = stage.matches(".about-motto") ? 480 : stage.matches(".about-copy") ? 760 : 210;
-      lastIntroStart = Math.max(now, lastIntroStart + gap);
-      stage.style.setProperty("--entry-delay", (lastIntroStart - now) + "ms");
-      stage.classList.add("in-view");
-    }
-  }
+  atlas.style.setProperty("--exit-fade", fade.toFixed(3));
+  atlas.style.setProperty("--map-drift", (-30 * fade).toFixed(2) + "px");
 }
 function scheduleAtlasFade() {
   if (!fadeFrame) fadeFrame = requestAnimationFrame(updateAtlasFade);
@@ -127,5 +106,4 @@ function scheduleAtlasFade() {
 window.addEventListener("scroll", scheduleAtlasFade, {passive:true});
 window.addEventListener("resize", scheduleAtlasFade);
 window.addEventListener("pageshow", scheduleAtlasFade);
-new ResizeObserver(scheduleAtlasFade).observe(about);
 updateAtlasFade();

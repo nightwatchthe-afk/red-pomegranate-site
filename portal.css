@@ -1,0 +1,78 @@
+.portal {--portal-ink:#342921;--portal-red:#951d28;background:#fcfaf5;color:var(--portal-ink)}
+.portal-masthead {
+  height:clamp(350px,33.333vw,680px);position:relative;isolation:isolate;
+  background:#ae1725 url("assets/portal-mountains.webp") center bottom / cover no-repeat;
+  color:#fff0c9;text-align:center;
+}
+.masthead-type {position:absolute;inset:0 3% 23%;display:grid;place-items:center}
+.masthead-type h1 {margin:0;font-family:var(--editorial);font-weight:700;line-height:1.28}
+.masthead-school {
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:clamp(12px,1.5vw,26px);
+  font-size:clamp(22px,2.1vw,38px);font-weight:600;letter-spacing:.14em;
+}
+.masthead-emblem {width:1.68em;height:1.68em;clip-path:circle(43.3%);object-fit:cover}
+.masthead-subject {display:block;font-size:clamp(42px,4.4vw,82px);letter-spacing:.046em;text-shadow:0 2px 6px #76151d66}
+.masthead-subject span {display:inline-block}
+.portal .site-header {
+  position:sticky;inset:0 0 auto;width:100%;background:#971e2a;color:#fff3db;
+  border-block:1px solid #b84c47;box-shadow:0 2px 8px #63231618;
+}
+.portal .nav-inner {
+  margin:auto;width:min(1140px,94%);height:58px;gap:0;padding:0;
+  background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;
+}
+.portal .site-header .nav-inner {background:transparent}
+.portal .nav-inner>.nav-brand {display:none}
+.portal #site-nav {flex:1;justify-content:space-around;gap:12px}
+.portal .nav-inner .nav-item,.portal .nav-inner>.nav-contact {
+  color:#fff3db;font:500 clamp(15px,1.15vw,18px)/1.5 var(--body);letter-spacing:.035em;
+}
+.portal .nav-inner .nav-item::before {background:#ffdb91;bottom:2px}
+.portal .nav-inner .nav-item:hover,.portal .nav-inner .nav-item.current,
+.portal .nav-inner details[open]>summary {color:#ffe4ae}
+.portal .nav-inner>.nav-contact {min-height:0;padding:5px clamp(16px,3.4vw,48px);border-left:1px solid #eedbb24d;border-radius:0;background:none}
+.portal .nav-inner .nav-sub {color:#5b2d30}
+.portal .nav-inner .nav-sub a:hover {color:#8f2330}
+.portal-news {padding:clamp(30px,4vw,62px) 0 clamp(38px,5vw,80px);max-width:1152px}
+.portal-section-head {
+  display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+  border-bottom:1px solid #c8b8a0;padding-bottom:12px;margin-bottom:20px;
+}
+.portal-section-head h2 {font:600 clamp(26px,2.5vw,38px)/1.3 var(--editorial);color:var(--portal-red)}
+.portal-section-head a {font-size:14px;color:#84303b}
+#portal-headlines {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px)}
+.portal-lead {display:block;min-width:0}
+.portal-lead img {width:100%;display:block;aspect-ratio:2.25;object-fit:cover}
+.portal-lead small {display:block;margin:12px 0 4px;font-size:13px;color:#80584a}
+.portal-lead h3 {margin:0;font:600 clamp(19px,1.65vw,26px)/1.5 var(--editorial)}
+.portal-briefs {list-style:none;padding:0;margin:0}
+.portal-briefs li+li {border-top:1px solid var(--line)}
+.portal-briefs a {display:block;padding:12px 0}
+.portal-briefs li:first-child a {padding-top:0}
+.portal-briefs span {display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:12px;color:#7e594a}
+.portal-briefs strong {display:block;font:600 clamp(16px,1.25vw,19px)/1.5 var(--editorial)}
+.portal .about {border-top:1px solid #ecdecb}
+.portal .about .kicker {color:#75483c}
+@media(max-width:899px) {
+  .portal .nav-inner {height:50px;justify-content:space-between;width:92%}
+  .portal .nav-inner>.nav-brand {display:block;color:#fff3db;font:600 17px/1.5 var(--editorial);letter-spacing:.08em}
+  .portal .nav-toggle {color:#fff3db}
+  .portal .nav-toggle span {width:24px}
+  .masthead-subject {font-size:clamp(31px,4.6vw,44px)}
+}
+@media(max-width:650px) {
+  .portal-masthead {height:clamp(318px,82vw,400px);background-position:58% bottom}
+  .masthead-type {inset:0 4% 22%}
+  .masthead-school {font-size:19px;gap:7px;margin-bottom:15px}
+  .masthead-subject {font-size:clamp(29px,8.1vw,42px);line-height:1.3;letter-spacing:.045em}
+  .masthead-subject span {display:block}
+  #portal-headlines {grid-template-columns:1fr;gap:22px}
+  .portal-section-head {margin-bottom:14px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .portal .will-appear {opacity:0;translate:0 9px;transition:opacity .65s,translate .65s}
+  .portal .will-appear.arrived,.portal .will-appear:focus-within {opacity:1;translate:0}
+  .portal .about-motto.arrived {transition-delay:.14s}
+  .portal .about-copy.arrived {transition-delay:.26s}
+  .portal .about-photo.arrived {transition-delay:.38s}
+}

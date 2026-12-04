@@ -22,36 +22,13 @@
   .atlas:not(.show-footprints) .province:hover {fill:#fffaf0;stroke:#b87361}
 }
 .atlas-story {position:relative;isolation:isolate;background:#fff1e5}
-.atlas-story .about {position:relative;z-index:1;margin-bottom:0}
-.atlas-story + .news {margin-top:54px}
 @media(prefers-reduced-motion:no-preference){
   html {scroll-behavior:smooth}
-  .atlas {position:sticky;top:0}
   .map-plate {translate:0 var(--map-drift,0px)}
-  .atlas-story .about {
-    margin-top:clamp(32px,7svh,76px);
-    --blend-depth:clamp(96px,22svh,220px);
-    padding-top:calc(var(--blend-depth) + clamp(16px,2.8vw,44px));
-    background:linear-gradient(to bottom,transparent 0,#fff1e52b calc(var(--blend-depth)*.22),
-      #fff1e5c2 calc(var(--blend-depth)*.66),#fff1e5 var(--blend-depth));
-  }
-  .about-staged :is(.about-heading,.about-motto,.about-copy,.about-photo) {
-    opacity:0;translate:0 14px;
-    transition:opacity .78s ease,translate .85s cubic-bezier(.18,.67,.26,1);
-  }
-  .about-staged .about-photo {translate:0 20px}
-  .about-staged .about-motto {translate:0 6px;transition-duration:1.1s,1.1s}
-  .about-staged .in-view {
-    opacity:1;translate:0 0;
-    transition-delay:var(--entry-delay,0ms);
-  }
-  .about-staged .about-copy:focus-within {
-    opacity:1;translate:0 0;transition:none;
-  }
 }
 .atlas::after {
   content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:#fff1e5;opacity:var(--exit-fade,0);
+  background:var(--paper);opacity:var(--exit-fade,0);
 }
 .compass i {background:#fff0cd}
 .atlas-foot {border-color:#f6d1ae99}
